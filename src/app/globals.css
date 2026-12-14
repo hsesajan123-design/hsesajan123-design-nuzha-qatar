@@ -134,3 +134,8 @@ html[dir="rtl"] .label, html[dir="rtl"] .eyebrow {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* Grid children may shrink below their content width (prevents wide tables/forms from overflowing on mobile). */
+@layer base {
+  .grid > * { min-width: 0; }
+}

@@ -79,7 +79,7 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
         </div>
       </div>
       <div className="container-x grid gap-10 py-10 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-10">
+        <div className="min-w-0 space-y-10">
           {desc && <section><p className="text-lg leading-relaxed text-date-700">{desc}</p></section>}
           {hotels && (
             <section>

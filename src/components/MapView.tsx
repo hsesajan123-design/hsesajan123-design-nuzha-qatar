@@ -36,7 +36,7 @@ export function MapView({ points, center = [25.32, 51.45], zoom = 10, className 
       L.tileLayer(process.env.NEXT_PUBLIC_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution }).addTo(map);
       mapRef.current = map;
       layerRef.current = L.layerGroup().addTo(map);
-      draw(L);
+      draw(L, layerRef.current, points, visible);
       if (fit && points.length > 1) map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lng] as [number, number])), { padding: [24, 24], maxZoom: 14 });
     })();
     return () => {
@@ -50,41 +50,10 @@ export function MapView({ points, center = [25.32, 51.45], zoom = 10, className 
   useEffect(() => {
     (async () => {
       if (!mapRef.current) return;
-      draw(await import("leaflet"));
+      draw(await import("leaflet"), layerRef.current, points, visible);
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [visible, points]);
-
-  function draw(L: typeof import("leaflet")) {
-    const layer = layerRef.current;
-    if (!layer) return;
-    layer.clearLayers();
-    for (const p of points) {
-      if (!visible[p.kind] && !p.highlight) continue;
-      const m = L.circleMarker([p.lat, p.lng], {
-        radius: p.highlight ? 10 : p.kind === "area" ? 6 : 7,
-        color: p.highlight ? "#2e2119" : "#fffdf8",
-        weight: p.highlight ? 3 : 2,
-        fillColor: COLORS[p.kind],
-        fillOpacity: 0.95,
-      });
-      const div = document.createElement("div");
-      const a = document.createElement(p.href ? "a" : "span");
-      a.textContent = p.label;
-      a.setAttribute("style", "font-weight:600;color:#4a3426");
-      if (p.href) (a as HTMLAnchorElement).href = p.href;
-      div.appendChild(a);
-      if (p.sub) {
-        const s = document.createElement("div");
-        s.textContent = p.sub;
-        s.setAttribute("style", "font-size:12px;color:#7a6a5d");
-        div.appendChild(s);
-      }
-      m.bindPopup(div);
-      m.bindTooltip(p.label);
-      layer.addLayer(m);
-    }
-  }
 
   return (
     <div>
@@ -103,4 +72,34 @@ export function MapView({ points, center = [25.32, 51.45], zoom = 10, className 
       <div ref={el} className={`w-full overflow-hidden rounded-2xl border border-line ${className}`} role="region" aria-label="Map" />
     </div>
   );
+}
+
+function draw(L: typeof import("leaflet"), layer: import("leaflet").LayerGroup | null, points: MapPoint[], visible: Record<MapPoint["kind"], boolean>) {
+  if (!layer) return;
+  layer.clearLayers();
+  for (const p of points) {
+    if (!visible[p.kind] && !p.highlight) continue;
+    const m = L.circleMarker([p.lat, p.lng], {
+      radius: p.highlight ? 10 : p.kind === "area" ? 6 : 7,
+      color: p.highlight ? "#2e2119" : "#fffdf8",
+      weight: p.highlight ? 3 : 2,
+      fillColor: COLORS[p.kind],
+      fillOpacity: 0.95,
+    });
+    const div = document.createElement("div");
+    const a = document.createElement(p.href ? "a" : "span");
+    a.textContent = p.label;
+    a.setAttribute("style", "font-weight:600;color:#4a3426");
+    if (p.href) (a as HTMLAnchorElement).href = p.href;
+    div.appendChild(a);
+    if (p.sub) {
+      const s = document.createElement("div");
+      s.textContent = p.sub;
+      s.setAttribute("style", "font-size:12px;color:#7a6a5d");
+      div.appendChild(s);
+    }
+    m.bindPopup(div);
+    m.bindTooltip(p.label);
+    layer.addLayer(m);
+  }
 }

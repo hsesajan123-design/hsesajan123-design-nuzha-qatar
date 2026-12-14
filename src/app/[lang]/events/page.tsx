@@ -51,7 +51,7 @@ export default async function EventsPage({ params, searchParams }: PageProps<"/[
         </nav>
       </PageHero>
       <div className="container-x grid gap-8 py-8 lg:grid-cols-[260px_1fr]">
-        <aside>
+        <aside id="filters" aria-label={d.hotels.filters} className="order-last scroll-mt-20 lg:order-none">
           <AutoForm action={base} className="card sticky top-20 space-y-4 p-5">
             <input type="hidden" name="view" value={f.view} />
             {f.month && <input type="hidden" name="month" value={f.month} />}
@@ -100,6 +100,7 @@ export default async function EventsPage({ params, searchParams }: PageProps<"/[
           </AutoForm>
         </aside>
         <div>
+          <a href="#filters" className="btn-ghost mb-4 inline-flex lg:hidden">{d.hotels.filters} ↓</a>
           <div className="mb-5 flex items-center justify-between gap-3">
             <p className="text-sm text-muted"><span className="num">{events.length}</span></p>
             <div className="inline-flex rounded-full border border-line bg-cream p-1 text-sm" role="tablist">
@@ -116,7 +117,7 @@ export default async function EventsPage({ params, searchParams }: PageProps<"/[
   );
 }
 
-function Calendar({ events, f, lang, d, base }: { events: EventRow[]; f: EventFilters; lang: Lang; d: Dict; base: string }) {
+function Calendar({ events, f, lang, base }: { events: EventRow[]; f: EventFilters; lang: Lang; d: Dict; base: string }) {
   const [y, m] = f.month!.split("-").map(Number);
   const first = fromQatar(y, m - 1, 1);
   const startDow = qatarParts(first).dow; // 0 = Sunday (Qatar week starts Sunday)

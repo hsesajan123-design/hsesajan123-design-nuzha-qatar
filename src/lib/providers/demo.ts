@@ -1,6 +1,6 @@
 import { DEMO_HOTELS } from "@/lib/content/demo-hotels";
 import { AREA_BY_SLUG } from "@/lib/content/areas";
-import { providerSearchUrl, type LinkProviderId, type StayQuery } from "./links";
+import { providerSearchUrl, type LinkProviderId } from "./links";
 import type { HotelProviderAdapter, MealPlan, ProviderOffer, RoomCode, Cancellation } from "./types";
 
 /** Deterministic pseudo-random number in [0,1) from a string (stable demo prices per day). */

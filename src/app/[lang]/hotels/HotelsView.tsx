@@ -34,7 +34,7 @@ export async function HotelsView({ lang, d, f, basePath, hiddenExtra = {}, searc
         </div>
       </section>
       <div className="container-x grid gap-8 py-8 lg:grid-cols-[260px_1fr]">
-        <aside aria-label={d.hotels.filters}>
+        <aside id="filters" aria-label={d.hotels.filters} className="order-last scroll-mt-20 lg:order-none">
           <AutoForm action={basePath} className="card sticky top-20 space-y-5 p-5">
             {Object.entries(hiddenQuery).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
             <div className="flex items-center justify-between">
@@ -78,6 +78,7 @@ export async function HotelsView({ lang, d, f, basePath, hiddenExtra = {}, searc
           </AutoForm>
         </aside>
         <div className="space-y-8">
+          <a href="#filters" className="btn-ghost inline-flex lg:hidden">{d.hotels.filters} ↓</a>
           {f.invalidDates && <Notice tone="warn">{d.search.invalidDates}</Notice>}
           {recommendations.length > 0 && (
             <section>

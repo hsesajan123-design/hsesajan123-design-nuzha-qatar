@@ -80,7 +80,7 @@ export default async function HotelPage({ params, searchParams }: PageProps<"/[l
       </div>
 
       <div className="container-x grid gap-10 py-10 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-10">
+        <div className="min-w-0 space-y-10">
           <section id="compare" aria-labelledby="compare-h">
             <h2 id="compare-h" className="text-3xl font-semibold text-date-700">{d.hotel.compare}</h2>
             <p className="mb-4 mt-1 text-sm text-muted">{d.hotel.compareText}</p>

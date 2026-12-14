@@ -16,9 +16,11 @@ export function LangSwitch({ lang, label, aria }: { lang: "en" | "ar"; label: st
 }
 
 export function MobileNav({ items, labels }: { items: { href: string; label: string }[]; labels: { menu: string; close: string } }) {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  useEffect(() => setOpen(false), [pathname]);
+  // The menu stays open only on the page where it was opened, so navigating closes it.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt !== null && openAt === pathname;
+  const setOpen = (fn: (o: boolean) => boolean) => setOpenAt(fn(open) ? pathname : null);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
