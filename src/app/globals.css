@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* NUZHA design tokens – desert sand, ivory, cream, terracotta, date-palm brown, antique gold */
+@theme {
+  --color-sand-50: #fbf7f0;
+  --color-sand-100: #f5ecdd;
+  --color-sand-200: #ebdcc2;
+  --color-sand-300: #dcc49d;
+  --color-sand-400: #c9a676;
+  --color-ivory: #faf6ee;
+  --color-cream: #fffdf8;
+  --color-terracotta-400: #c9805c;
+  --color-terracotta-500: #b8653f;
+  --color-terracotta-600: #9c5133;
+  --color-terracotta-700: #7d3f27;
+  --color-date-500: #6b4a35;
+  --color-date-700: #4a3426;
+  --color-date-900: #2e2119;
+  --color-gold-300: #d8bf86;
+  --color-gold-400: #c4a467;
+  --color-gold-500: #b08d4a;
+  --color-gold-600: #8e7038;
+  --color-ink: #2e241d;
+  --color-muted: #7a6a5d;
+  --color-line: #e7dccb;
+
+  --font-display: var(--font-cormorant), var(--font-amiri), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-manrope), system-ui, sans-serif;
+  --font-arabic-display: var(--font-amiri), var(--font-cormorant), serif;
+
+  --shadow-soft: 0 1px 2px rgb(74 52 38 / 0.04), 0 8px 24px -12px rgb(74 52 38 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(74 52 38 / 0.05), 0 18px 40px -18px rgb(74 52 38 / 0.28);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+  line-height: 1.8;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .font-display {
+  font-family: var(--font-arabic-display);
+  letter-spacing: 0;
+}
+
+/* Numbers stay readable left-to-right inside Arabic text */
+.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-sand-100);
+}
+
+@utility container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50;
+}
+
+@utility btn-primary {
+    @apply btn bg-terracotta-500 text-cream hover:bg-terracotta-600;
+}
+
+@utility btn-dark {
+    @apply btn bg-date-700 text-cream hover:bg-date-900;
+}
+
+@utility btn-ghost {
+    @apply btn border border-line bg-cream text-date-700 hover:border-gold-400 hover:bg-sand-50;
+}
+
+@utility card {
+    @apply rounded-2xl border border-line bg-cream shadow-[var(--shadow-soft)];
+}
+
+@utility field {
+    @apply w-full rounded-xl border border-line bg-cream px-3 py-2.5 text-sm text-ink outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-300/40;
+}
+
+@utility label {
+    @apply mb-1 block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted;
+}
+
+@utility eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold-600;
+}
+
+@utility chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-cream px-3 py-1 text-xs font-medium text-date-700;
+}
+
+@utility badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+}
+
+html[dir="rtl"] .label, html[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
