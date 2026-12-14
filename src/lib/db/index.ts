@@ -49,12 +49,24 @@ async function createPostgres(url: string): Promise<Db> {
   });
   const run = async <T,>(client: typeof sql, text: string, params: unknown[] = []) =>
     (await client.unsafe(text, params as never[])) as unknown as T[];
-  return {
+  const db: Db = {
     kind: "postgres",
     query: (text, params) => run(sql, text, params),
     tx: async (fn) =>
       (await sql.begin(async (trx) => fn((text, params) => run(trx as unknown as typeof sql, text, params)))) as never,
   };
+  // First start on a fresh database (e.g. after pasting supabase/setup.sql): create the owner from
+  // ADMIN_EMAIL / ADMIN_PASSWORD. Never touches existing admin accounts.
+  try {
+    const admins = await db.query<{ n: number }>("select count(*)::int as n from admin_users");
+    if (admins[0]?.n === 0 && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+      const { ensureAdminFromEnv } = await import("./seed");
+      await ensureAdminFromEnv(db, false);
+    }
+  } catch (err) {
+    console.error("[db] admin bootstrap skipped:", err);
+  }
+  return db;
 }
 
 async function createPglite(): Promise<Db> {
