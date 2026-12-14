@@ -1,8 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "hnd1"
+  ],
   "crons": [
-    { "path": "/api/cron/hotel-sync", "schedule": "0 21 * * *" },
-    { "path": "/api/cron/hotel-sync", "schedule": "0 9 * * *" },
-    { "path": "/api/cron/event-sync", "schedule": "0 0 * * *" }
+    {
+      "path": "/api/cron/hotel-sync",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/cron/hotel-sync",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/cron/event-sync",
+      "schedule": "0 0 * * *"
+    }
   ]
 }
