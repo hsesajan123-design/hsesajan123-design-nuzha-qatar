@@ -19,8 +19,8 @@ const COLORS: Record<MapPoint["kind"], string> = { hotel: "#b8653f", venue: "#4a
  * Leaflet map. Tiles default to OpenStreetMap (fine for low traffic; see docs/DEPLOYMENT.md to switch to a
  * provider with a free tier and usage dashboard such as MapTiler or Stadia via NEXT_PUBLIC_MAP_TILE_URL).
  */
-export function MapView({ points, center = [25.32, 51.45], zoom = 10, className = "h-[520px]", legend, layersLabel, attribution }: {
-  points: MapPoint[]; center?: [number, number]; zoom?: number; className?: string; legend?: Partial<Record<MapPoint["kind"], string>>; layersLabel?: string; attribution: string;
+export function MapView({ points, center = [25.32, 51.45], zoom = 10, className = "h-[520px]", legend, layersLabel, attribution, fit = false }: {
+  points: MapPoint[]; center?: [number, number]; zoom?: number; className?: string; legend?: Partial<Record<MapPoint["kind"], string>>; layersLabel?: string; attribution: string; fit?: boolean;
 }) {
   const el = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState<Record<MapPoint["kind"], boolean>>({ hotel: true, venue: true, destination: true, area: false });
@@ -37,6 +37,7 @@ export function MapView({ points, center = [25.32, 51.45], zoom = 10, className 
       mapRef.current = map;
       layerRef.current = L.layerGroup().addTo(map);
       draw(L);
+      if (fit && points.length > 1) map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lng] as [number, number])), { padding: [24, 24], maxZoom: 14 });
     })();
     return () => {
       cancelled = true;

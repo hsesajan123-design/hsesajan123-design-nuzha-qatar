@@ -5,6 +5,7 @@ import { parseHotelFilters } from "@/lib/hotels/queries";
 import { PageHero } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
 import { HotelsView } from "./HotelsView";
+import { VENUES } from "@/lib/content/events";
 
 export const dynamic = "force-dynamic";
 
@@ -19,11 +20,14 @@ export default async function HotelsPage({ params, searchParams }: PageProps<"/[
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const d = getDict(lang);
-  const f = parseHotelFilters(await searchParams);
+  const sp = await searchParams;
+  const f = parseHotelFilters(sp);
+  const venue = VENUES.find((v) => v.slug === sp.venue);
+  if (venue) f.near = { lat: venue.lat, lng: venue.lng, radiusKm: 15, label: venue.en };
   return (
     <>
-      <PageHero eyebrow={d.bestValue.title} title={d.hotels.title} text={d.hotels.subtitle} />
-      <HotelsView lang={lang} d={d} f={f} basePath={`/${lang}/hotels`} />
+      <PageHero eyebrow={d.bestValue.title} title={venue ? `${d.events.hotelsNear}: ${venue[lang]}` : d.hotels.title} text={d.hotels.subtitle} />
+      <HotelsView lang={lang} d={d} f={f} basePath={`/${lang}/hotels`} hiddenExtra={venue ? { venue: venue.slug } : {}} searchTerm={venue ? `${venue.en}, Qatar` : undefined} />
     </>
   );
 }
