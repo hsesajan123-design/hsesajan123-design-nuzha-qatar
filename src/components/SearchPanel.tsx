@@ -9,6 +9,7 @@ export interface SearchPanelProps {
   today: string;
   variant?: "hero" | "bar";
   hidden?: Record<string, string>;
+  action?: string;
 }
 
 function addDays(iso: string, n: number) {
@@ -18,7 +19,7 @@ function addDays(iso: string, n: number) {
 }
 
 /** Hotel search. A plain GET form, so it works without JavaScript; JS adds date validation. */
-export function SearchPanel({ lang, labels, areas, initial, today, variant = "hero", hidden = {} }: SearchPanelProps) {
+export function SearchPanel({ lang, labels, areas, initial, today, variant = "hero", hidden = {}, action }: SearchPanelProps) {
   const [checkIn, setCheckIn] = useState(initial.checkIn);
   const [checkOut, setCheckOut] = useState(initial.checkOut);
   const [adults, setAdults] = useState(initial.adults);
@@ -27,7 +28,7 @@ export function SearchPanel({ lang, labels, areas, initial, today, variant = "he
   const hero = variant === "hero";
   return (
     <form
-      action={`/${lang}/hotels`}
+      action={action ?? `/${lang}/hotels`}
       method="get"
       role="search"
       onSubmit={(e) => { if (invalid) e.preventDefault(); }}

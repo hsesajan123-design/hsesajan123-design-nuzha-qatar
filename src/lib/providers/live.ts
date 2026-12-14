@@ -229,7 +229,7 @@ interface RapidAvailability {
 
 export const expediaProvider: HotelProviderAdapter = {
   id: "expedia",
-  name: "Expedia Group (Expedia, Hotels.com)",
+  name: "Expedia",
   kind: "api",
   minRefreshHours: 12,
   requiredEnv: ["EXPEDIA_RAPID_KEY", "EXPEDIA_RAPID_SECRET"],
